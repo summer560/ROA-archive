@@ -2,6 +2,18 @@
 // Add one entry and its preview/original files for each new illustration.
 export const gallery = [
   {
+    id: 'roa-main-2026-12-santa-dane',
+    title: 'ROA MAIN 2026.12 SANTA DANE',
+    category: '메인 일러스트',
+    preview: '/images/gallery/roa-main-2026-12-santa-dane.webp',
+    original: '/images/gallery/roa-main-2026-12-santa-dane.webp',
+    filename: 'ROA-MAIN-2026-12-SANTA-DANE.webp',
+    alt: '크리스마스트리 앞에서 산타복을 입은 데인이 붉은 선물 보따리를 어깨에 멘 모습',
+    width: 2048,
+    height: 1401,
+    format: 'WebP',
+  },
+  {
     id: 'roa-main-2026-11-pepero',
     title: 'ROA MAIN 2026.11 PEPERO',
     category: '메인 일러스트',
