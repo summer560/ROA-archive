@@ -36,9 +36,16 @@ const firstPortalYear = timeline.find(event => event.title === '차원 포탈 �
 </Base>
 
 <style>
-  .explore-title {
+  .section-heading .explore-title {
     max-width: 15em;
+    font-size: clamp(27px, 3.5vw, 50px);
     word-break: keep-all;
     text-wrap: balance;
+  }
+
+  @media (max-width: 700px) {
+    .section-heading .explore-title {
+      font-size: 30px;
+    }
   }
 </style>
