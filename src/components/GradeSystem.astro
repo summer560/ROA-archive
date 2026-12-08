@@ -5,7 +5,7 @@ import systems from '../data/systems.json';
   <div class="section-heading"><div><span class="eyebrow">04 / RANGER GRADE</span><h2>힘을 평가하는 다른 기준</h2></div><span class="tiny-label">GRADE 1 — 5</span></div>
   <div class="system-intro">{systems.gradeIntro.map(p=><p>{p}</p>)}</div>
   <div class="grade-cards" role="tablist" aria-label="레인저 등급">
-    {systems.grades.map((g,i) => <button type="button" id={`grade-tab-${g.grade}`} role="tab" aria-selected={i===0 ? 'true':'false'} aria-controls={`grade-panel-${g.grade}`} tabindex={i===0?0:-1} class:list={['grade-card',i===0 && 'active']} data-grade={g.grade}><span>GRADE</span><strong>{g.grade.toString().padStart(2,'0')}</strong><span class="grade-select">상세 보기 <b aria-hidden="true">↗</b></span></button>)}
+    {systems.grades.map((g,i) => <button type="button" id={`grade-tab-${g.grade}`} role="tab" aria-selected={i===0 ? 'true':'false'} aria-controls={`grade-panel-${g.grade}`} tabindex={i===0?0:-1} class:list={['grade-card',i===0 && 'active']} data-grade={g.grade} aria-label={`레인저 ${g.grade}등급`}><strong>{g.grade.toString().padStart(2,'0')}</strong></button>)}
   </div>
   <div class="grade-panels">{systems.grades.map((g,i)=><div class="grade-panel" role="tabpanel" tabindex="0" id={`grade-panel-${g.grade}`} aria-labelledby={`grade-tab-${g.grade}`} hidden={i!==0}><span class="eyebrow">GRADE {g.grade}</span><p>{g.description}</p></div>)}</div>
   <noscript><ul>{systems.grades.map(g=><li>GRADE {g.grade}: {g.description}</li>)}</ul></noscript>
@@ -29,3 +29,14 @@ import systems from '../data/systems.json';
     });
   });
 </script>
+
+<style>
+  .grade-card {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .grade-card strong {
+    margin-block: 0;
+  }
+</style>
