@@ -1,0 +1,19 @@
+---
+import Home from '../index.astro';
+import Archive from '../archive.astro';
+import Characters from '../characters/index.astro';
+import RangerId from '../ranger-id.astro';
+import Category from '../[category].astro';
+import pages from '../../data/en/pages.json';
+
+export function getStaticPaths() {
+  return [
+    ...[undefined, 'archive', 'characters', 'ranger-id'].map(category => ({ params: { category } })),
+    ...Object.entries(pages).map(([category, page]) => ({ params: { category }, props: { page } })),
+  ];
+}
+const { category } = Astro.params;
+const Page = !category ? Home : category === 'archive' ? Archive :
+  category === 'characters' ? Characters : category === 'ranger-id' ? RangerId : Category;
+---
+<Page {...Astro.props} />

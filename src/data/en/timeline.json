@@ -1,0 +1,50 @@
+[
+  {
+    "year": "1500s—1600s",
+    "title": "Witch Hunts and Persecution",
+    "description": "Ability users have long lived among humans. Across eras and cultures, people have called them saints, shamans, witches and monsters.",
+    "major": false
+  },
+  {
+    "year": "1700s—1800s",
+    "title": "Classification and State Control",
+    "description": "Modern states begin to classify ability users as a distinct group.",
+    "major": false
+  },
+  {
+    "year": "1800s—1900s",
+    "title": "Registration and Institutional Discrimination",
+    "description": "Governments introduce registration, restrictions on ability use, limits on employment and residence, and forced confinement.",
+    "major": false
+  },
+  {
+    "year": "1900s—1920s",
+    "title": "The Ability Users’ Rights Movement",
+    "description": "Opposition to forced confinement and discriminatory policies spreads. Some countries begin repealing these measures, though public distrust persists.",
+    "major": false
+  },
+  {
+    "year": "1920s",
+    "title": "The First Dimensional Portals",
+    "description": "Portals appear around the world. Humanity officially confirms the existence of intelligent alien life. Alien incursions and human disappearances rise sharply.",
+    "major": true
+  },
+  {
+    "year": "1940s",
+    "title": "The Mass Alien Invasion",
+    "description": "Huge portals open worldwide as alien forces launch a full-scale invasion. Conventional forces struggle to hold them back, and ability users take on a central role in the fighting.",
+    "major": true
+  },
+  {
+    "year": "1950s",
+    "title": "The Ranger System and the Founding of ROA",
+    "description": "In return for their wartime service, ability users demand broader civil rights and an end to discrimination. The Ranger system becomes official, and ROA is founded to coordinate international efforts.",
+    "major": true
+  },
+  {
+    "year": "1960s",
+    "title": "Reform and International Cooperation",
+    "description": "Two-person teams, the Ranger grading system and modern oversight of ability users begin to take shape.",
+    "major": false
+  }
+]

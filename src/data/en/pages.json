@@ -1,0 +1,327 @@
+{
+  "world": {
+    "en": "WORLD",
+    "title": "Between the Ordinary and the Extraordinary",
+    "kicker": "THE WORLD OF ROA",
+    "lead": "In this world, ability users, alien life and dimensional portals are real.",
+    "sections": [
+      {
+        "id": "overview",
+        "title": "The World We Live In",
+        "eyebrow": "01 / OVERVIEW",
+        "paragraphs": [
+          "Around the world, alien life forms cross through portals and dimensional disasters strike. Humanity responds with a combination of modern technology and extraordinary abilities. Earth once suffered devastating losses in a large-scale alien invasion. Conventional forces alone could not counter every alien threat or dimensional phenomenon. Ability users became essential to humanity’s defense.",
+          "Today, the Ranger system and an international alliance known as ROA coordinate their work. Society has largely adapted to the presence of ability users and aliens. Ability users hold ordinary jobs, and human–alien hybrids live alongside their neighbors as members of the community.",
+          "Some celebrities even serve as Rangers while pursuing their careers. Yet familiar as all this has become, tensions persist.",
+          "Ability users carry a long history of discrimination. Distrust of alien species and debate over compulsory service still run deep."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "anomaly",
+        "title": "Anomalies",
+        "eyebrow": "02 / ANOMALOUS PHENOMENA",
+        "paragraphs": [
+          "An anomaly occurs when alien or dimensional influences cause objects, spaces, living beings or even the senses to obey unfamiliar rules. Common causes include portals that never fully closed, traces of alien matter and interference between dimensions.",
+          "Rangers often have to investigate the site in person, looking for patterns that reveal the rules at work. In these incidents, gathering information and finding the right combination of abilities can matter more than sheer combat power."
+        ],
+        "tone": "cyan"
+      },
+      {
+        "id": "traps",
+        "title": "Alien Traps",
+        "eyebrow": "03 / ALIEN TRAPS",
+        "paragraphs": [
+          "Some alien devices and life forms respond to human biological signals or specific actions. Certain traps seal people inside a space until they perform a particular act or meet a condition set by the device."
+        ],
+        "tone": ""
+      }
+    ]
+  },
+  "ability": {
+    "en": "ABILITY",
+    "title": "About 2% of the World’s Population",
+    "kicker": "OF THE WORLD POPULATION",
+    "lead": "Ability users have lived among humans since long before the first portals appeared.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "Who Are Ability Users?",
+        "eyebrow": "01 / ABILITY USERS",
+        "paragraphs": [
+          "Neither portals nor contact with aliens gave rise to ability users. They were part of human society long before the first portals appeared. Today, they account for an estimated 2% of the world’s population."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "manifestation",
+        "title": "When Abilities Emerge",
+        "eyebrow": "02 / MANIFESTATION",
+        "paragraphs": [
+          "Abilities manifest at different ages. Some appear in early childhood, while others emerge suddenly in adolescence or adulthood.",
+          "Even abilities of the same kind vary widely in strength and range of use. Every ability comes with its own conditions, limits and risks.",
+          "Abilities with little offensive power can be immensely valuable. Only a tiny fraction of all ability users qualify as high-level specialists with exceptional value in the field."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "society",
+        "title": "Ability Users and Society",
+        "eyebrow": "03 / SOCIETY",
+        "paragraphs": [
+          "People have long revered and feared ability users. When modern states began classifying them as a distinct group, governments introduced discriminatory measures including registration, surveillance and restrictions on where they could live and work.",
+          "Some governments confined people solely because they possessed a dangerous ability. The large-scale alien invasion changed the situation dramatically.",
+          "As conventional forces struggled to repel the invaders, ability users became central to humanity’s defense. In return for joining the fight, their communities demanded guarantees of civil rights, an end to forced confinement and the repeal of discriminatory policies. The modern Ranger system emerged from these negotiations. One of its aims was to improve public attitudes toward ability users.",
+          "Legal discrimination has declined considerably, though social prejudice persists."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "registration",
+        "title": "Registration",
+        "eyebrow": "04 / REGISTRATION",
+        "paragraphs": [
+          "Today, national authorities register and oversee ability users. Each country’s agency keeps records of their identities and abilities.",
+          "Authorities treat crimes committed with abilities, unlawful use of abilities and collaboration with hostile alien forces as serious offenses. Governments defend registration as a public safety measure. It remains controversial because it is effectively compulsory for every ability user."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "civilian",
+        "title": "Civilian Careers",
+        "eyebrow": "05 / EVERYDAY LIFE",
+        "paragraphs": [
+          "Ability users can pursue civilian careers. Governments have repealed most laws that barred them from certain professions solely on the grounds of their abilities.",
+          "Private associations and sports governing bodies can still set their own eligibility rules for safety and fairness. Competitive sports are a prominent example.",
+          "Athletes who develop an ability that could influence the outcome of a competition may lose their eligibility to compete."
+        ],
+        "tone": ""
+      }
+    ]
+  },
+  "alien": {
+    "en": "ALIEN",
+    "title": "",
+    "kicker": "THEY ARE NOT ONE SPECIES.",
+    "lead": "",
+    "sections": [
+      {
+        "id": "species",
+        "title": "Life Forms and Civilizations",
+        "eyebrow": "01 / ALIEN LIFE",
+        "paragraphs": [
+          "Some species are almost indistinguishable from humans. Others resemble animals or plants, and some have no fixed shape at all. Lifespans, growth patterns, reproduction and anatomy vary enormously from one species to the next.",
+          "Alien societies belong to many different factions. Species and planets form alliances around shared political or economic interests, and conflicts can arise within those alliances.",
+          "Some species cooperate with humans or supply ROA with intelligence. Other factions regard humans as inferior life forms or as resources to exploit."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "hybrids",
+        "title": "Human–Alien Hybrids",
+        "eyebrow": "02 / MIXED HERITAGE",
+        "paragraphs": [
+          "Children born to a human and a member of an alien species are known as human–alien hybrids. They often inherit physical traits and abilities from their alien parent.",
+          "These abilities may be biological traits common to the alien species and can differ in nature from human abilities. Lifespan, rate of development, physical age, strength, sensory perception and regenerative capacity all vary greatly with ancestry.",
+          "ROA records inherited species traits separately from human abilities. A hybrid is subject to service if those traits make it possible to carry out Ranger missions that would be difficult with standard training and equipment alone, and the conditions for using them in the field have been verified. The usual Ranger regulations determine whether service is regular or concurrent.",
+          "Some hybrids excel in combat, making them invaluable to a chronically understaffed ROA. Yet hybrids can face discrimination in both societies. Humans may single them out for their alien traits, while aliens may shun them for their human ancestry.",
+          "ROA formally prohibits discrimination against hybrids, though prejudice persists."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "crime",
+        "title": "Alien Crime",
+        "eyebrow": "03 / ALIEN CRIME",
+        "paragraphs": [
+          "Some alien practices and industries are difficult to reconcile with human ethics. Examples include abduction and trafficking, experiments on living subjects, illegal fighting arenas and markets where humans are bought and sold.",
+          "Investigators have also confirmed cases of human criminal organizations working with alien factions. These crimes are subject to international investigation."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "higher-beings",
+        "title": "Higher Beings",
+        "eyebrow": "04 / HIGHER BEINGS",
+        "paragraphs": [
+          "Some alien life forms possess powers that ordinary Rangers and modern military forces can scarcely counter. ROA uses the term “higher beings” to classify these individuals.",
+          "The term refers to beings whose capabilities far exceed conventional combat standards, regardless of their social or political standing. Their power may stem from a trait of their species, individual development or a special ability.",
+          "The appearance of a hostile higher being carries a high risk of widespread disaster."
+        ],
+        "tone": ""
+      }
+    ]
+  },
+  "ranger": {
+    "en": "RANGER",
+    "title": "At the Edge of Reality",
+    "kicker": "RANGER ORGANIZATION ALLIANCE",
+    "lead": "Rangers are specialists who use their abilities to respond to alien life forms, portals, anomalies and related disasters.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What Is a Ranger?",
+        "eyebrow": "01 / RANGERS",
+        "paragraphs": [
+          "“Ranger” is the public service role an ability user takes on within ROA. The designation carries no implication of species or social class."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "service",
+        "title": "Compulsory Service",
+        "eyebrow": "02 / SERVICE",
+        "paragraphs": [
+          "Registered human ability users become subject to compulsory Ranger service at 19. The standard retirement age for human ability users is 60.",
+          "Those under 19 can register their abilities and receive supervision, but they do not take part in Ranger operations. Because lifespan and development vary by species, human–alien hybrids follow individual service terms based on physical age and species traits.",
+          "Persistent refusal to serve without a valid reason is a serious violation. Service arrangements and exemptions may vary by country."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "formation",
+        "title": "Field Teams",
+        "eyebrow": "06 / FIELD FORMATION",
+        "paragraphs": [
+          "Rangers usually work in pairs. ROA matches partners based on their abilities, grades, experience, how well their abilities work together and the nature of the incident.",
+          "Partners can change from one assignment to the next. Depending on the scale and nature of an incident, ROA may send a Ranger alone or assemble a temporary tactical team of three or more.",
+          "In cases involving anomalies, the combination of abilities can matter more than individual grades. A Grade 3 Ranger might be the key to resolving a particular Type 1 incident."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "dispatch",
+        "title": "International Assignments",
+        "eyebrow": "07 / INTERNATIONAL DISPATCH",
+        "paragraphs": [
+          "Rangers can serve with an ROA branch in another country while remaining members of their home branch. During the assignment, they follow the host branch’s operational command.",
+          "For major international incidents and expeditions to alien planets, ROA sometimes assembles temporary units of Rangers from several countries."
+        ],
+        "tone": ""
+      }
+    ]
+  },
+  "organizations": {
+    "en": "ORGANIZATIONS",
+    "title": "One World, Different Convictions",
+    "kicker": "THREE SIDES",
+    "lead": "We fought for our rights and won. / Risk must be controlled. / Forced service is discrimination.",
+    "sections": [
+      {
+        "id": "roa",
+        "title": "ROA",
+        "eyebrow": "RANGER ORGANIZATION ALLIANCE",
+        "paragraphs": [
+          "ROA is an international network of Rangers established to respond to alien invasions, portals and related disasters. It consists of independent national branches linked by an international headquarters.",
+          "Headquarters coordinates international incidents, joint operations, overseas assignments and expeditions to alien planets. Each branch governs itself. ROA grew out of demands that ability users made during the mass alien invasion. In exchange for fighting, they sought civil rights and an end to discrimination.",
+          "Yet ROA also administers a system that imposes compulsory service on ability users alone."
+        ],
+        "tone": "yellow"
+      },
+      {
+        "id": "bureau",
+        "title": "Ability User Management Bureau",
+        "eyebrow": "ABILITY USER MANAGEMENT BUREAU",
+        "paragraphs": [
+          "The Bureau is a national agency that oversees ability users and anomalies. It operates independently of ROA.",
+          "ROA deploys Rangers and handles disasters in the field. The Bureau handles registration, investigations, inspections and enforcement at the national level. It succeeded the former agency responsible for controlling ability users."
+        ],
+        "tone": "bureau"
+      },
+      {
+        "id": "enforcers",
+        "title": "Enforcers",
+        "eyebrow": "ENFORCERS",
+        "paragraphs": [
+          "Enforcers are the Bureau’s field investigators and enforcement officers. They investigate crimes involving abilities and cases of collaboration with alien forces. When necessary, they detain or subdue ability users.",
+          "Their authority extends to ROA Rangers. Many Enforcers are themselves ability users, a contradiction that deepens the divide between ROA and the Bureau."
+        ],
+        "tone": "bureau"
+      },
+      {
+        "id": "origin",
+        "title": "ORIGIN",
+        "eyebrow": "DISSIDENT MOVEMENT",
+        "paragraphs": [
+          "ORIGIN is a new dissident organization that regards registration and compulsory Ranger service as discrimination and calls for the abolition of both. Its name reflects the fact that ability users have been part of human society since long before the first portals appeared.",
+          "ORIGIN objects to the way the current system singles out ability users. Registration is compulsory, and refusal to serve is punishable by law.",
+          "People without abilities face neither obligation. ORIGIN argues that the old discriminatory policies live on in a different form.",
+          "The Bureau has made apprehending ORIGIN members its highest priority. In its early days, ORIGIN targeted facilities and systems while taking care to avoid civilian casualties.",
+          "As the organization grows, some newer factions are becoming more radical, and the original leadership is losing control."
+        ],
+        "tone": "origin"
+      },
+      {
+        "id": "sdc",
+        "title": "ROA US / SDC",
+        "eyebrow": "",
+        "paragraphs": [
+          "SDC is the highest-level disaster response system operated by ROA’s US branch.",
+          "The branch maintains a roster of top-tier Rangers who meet its criteria. It selects Rangers for each incident according to the situation and the skills required.",
+          "SDC responds to incidents across the United States and around the world. Given the high grades of its Rangers, it can also dispatch a single Ranger when the situation calls for it.",
+          "Most deployments today involve Type 1 incidents."
+        ],
+        "tone": ""
+      },
+      {
+        "id": "special-formation",
+        "title": "ROA Korea",
+        "eyebrow": "",
+        "paragraphs": [],
+        "subtitle": "Bureaus",
+        "departments": [
+          {
+            "id": "field-response",
+            "title": "Field Response Bureau",
+            "paragraphs": [
+              "The bureau responds to domestic incidents, conducts local patrols and provides the initial response to portal accidents. It handles most routine fieldwork and is home to the majority of regular and concurrent Rangers."
+            ]
+          },
+          {
+            "id": "special-formation",
+            "title": "Special Formation Bureau",
+            "paragraphs": [
+              "This standing operations bureau handles complex incidents that require precise combinations of personnel and abilities. A Ranger’s assigned team and deployment unit can differ. The bureau builds each unit around the abilities needed, how they interact, field experience and conditions on site. Units range from two-person teams to larger temporary tactical groups."
+            ]
+          },
+          {
+            "id": "intelligence-analysis",
+            "title": "Intelligence Analysis Bureau",
+            "paragraphs": [
+              "Analysts study the movements of alien factions, operational records and recurring patterns in anomalies. They draw on these records to assess incidents, anticipate risks and provide field teams with the intelligence they need to plan and carry out missions."
+            ]
+          },
+          {
+            "id": "expedition-operations",
+            "title": "Expedition Operations Bureau",
+            "paragraphs": [
+              "The bureau explores alien territories and conducts expeditions. It runs forward bases, secures return routes and takes part in international expeditions with branches from other countries."
+            ]
+          },
+          {
+            "id": "medical-support",
+            "title": "Medical Support Bureau",
+            "paragraphs": [
+              "Medical staff treat injuries, manage the aftereffects of ability use and oversee rehabilitation. They provide care in the field and continue treating Rangers after missions. Care plans take account of each Ranger’s physical condition and the particular side effects of their ability."
+            ]
+          },
+          {
+            "id": "operations-support",
+            "title": "Operations Support Bureau",
+            "paragraphs": [
+              "The bureau manages personnel, duty schedules, training, equipment, transport, supplies and facilities. It keeps the branch running day to day and provides the people and materials Rangers need for their missions."
+            ]
+          },
+          {
+            "id": "special-processing",
+            "title": "Special Processing Bureau",
+            "paragraphs": [
+              "This secret bureau recovers alien entities and objects that cause anomalies. It keeps them in containment and conducts analyses and experiments to determine their properties, the risks they pose, what triggers the anomalies and the effects they produce. The bureau also handles final disposal when necessary."
+            ]
+          }
+        ],
+        "tone": ""
+      }
+    ]
+  }
+}

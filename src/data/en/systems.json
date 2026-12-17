@@ -1,0 +1,119 @@
+{
+  "grades": [
+    {
+      "grade": 1,
+      "description": "These rare Rangers have the strategic power to turn the tide of an incident."
+    },
+    {
+      "grade": 2,
+      "description": "These Rangers dominate a particular specialty or play a central role across a wide range of incidents."
+    },
+    {
+      "grade": 3,
+      "description": "These Rangers form the core of field operations. They bring a clear specialty and proven practical skills."
+    },
+    {
+      "grade": 4,
+      "description": "These Rangers can serve reliably on a standard field response team."
+    },
+    {
+      "grade": 5,
+      "description": "These fully qualified Rangers serve in specific roles or under limited conditions."
+    }
+  ],
+  "gradeIntro": [
+    "Rangers are classified from Grade 1 to Grade 5.",
+    "Grade 1 is the highest and rarest grade.",
+    "A Ranger’s grade confers neither rank nor command authority.",
+    "It measures what a Ranger can accomplish under real operational conditions."
+  ],
+  "gradePrinciples": [
+    "Firepower is only one factor in a Ranger’s grade.",
+    "Reliable performance in the field matters more than peak output.",
+    "An exceptionally powerful ability may receive a lower assessment if it carries serious risks.",
+    "Support abilities such as healing, detection and defense can earn the highest grade if they have a decisive effect on an operation.",
+    "Grade has no direct relationship to years of service.",
+    "As a rule, Grade 1 Rangers must enter regular service."
+  ],
+  "factors": [
+    {
+      "title": "Impact",
+      "description": "How much can the ability change the outcome of an incident?"
+    },
+    {
+      "title": "Versatility",
+      "description": "How many different kinds of incidents can the ability help resolve?"
+    },
+    {
+      "title": "Self-Reliance",
+      "description": "Can the Ranger fight, survive or solve problems without help?"
+    },
+    {
+      "title": "Reliability",
+      "description": "How consistently can the Ranger reproduce the intended effect?"
+    },
+    {
+      "title": "Endurance",
+      "description": "How long or how often can the Ranger use the ability in a single operation?"
+    },
+    {
+      "title": "Operational Risk",
+      "description": "Could using the ability cause a loss of control, shorten the Ranger’s life or harm allies?"
+    },
+    {
+      "title": "Availability of Alternatives",
+      "description": "How many other Rangers could fill the same role?"
+    },
+    {
+      "title": "Mission Contribution",
+      "description": "How much does deploying this Ranger improve the entire operation’s chances of success?"
+    }
+  ],
+  "serviceTypes": [
+    {
+      "title": "Regular Rangers",
+      "paragraphs": [
+        "Regular Rangers work for ROA full time. They frequently take on extended operations, overseas assignments and high-risk incidents."
+      ]
+    },
+    {
+      "title": "Concurrent Rangers",
+      "paragraphs": [
+        "Concurrent Rangers serve while pursuing a civilian career. They include office workers, professionals, athletes and entertainers.",
+        "They must still report for required assignments and call-ups."
+      ]
+    }
+  ],
+  "types": [
+    {
+      "type": 1,
+      "label": "CRITICAL",
+      "description": "An incident that could threaten the survival of a nation or an entire planet."
+    },
+    {
+      "type": 2,
+      "label": "SEVERE",
+      "description": "An incident that could devastate a major city or a large region."
+    },
+    {
+      "type": 3,
+      "label": "HIGH",
+      "description": "An incident requiring specialist response teams and coordination across multiple bureaus."
+    },
+    {
+      "type": 4,
+      "label": "MODERATE",
+      "description": "A limited incident that a standard Ranger team can handle."
+    },
+    {
+      "type": 5,
+      "label": "LOW",
+      "description": "A localized incident that is relatively easy to contain."
+    }
+  ],
+  "incidentIntro": [
+    "Incident types measure the operational risk posed by alien invasions, portal accidents, anomalies and related disasters.",
+    "The scale runs from Type 1 to Type 5. Lower numbers indicate greater danger."
+  ],
+  "incidentNote": "Incident types are independent of Ranger grades. The Ability User Management Bureau assigns the initial type and may raise or lower the risk assessment as new information emerges during an operation."
+}

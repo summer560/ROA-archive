@@ -1,10 +1,24 @@
 ---
-import { registrationGuide as guide } from '../data/registration';
+import { locale } from '../data/locale';
+import { registrationGuide } from '../data/registration';
 import '../styles/registration-guide.css';
+const { t, link } = locale(Astro.url);
+const guide = t(registrationGuide, {
+  label: 'REGISTRATION GUIDE',
+  subject: 'Ability User',
+  action: 'Registration',
+  summary: 'Ability Analyst coming soon · Create a Ranger ID',
+  dialogLabel: 'GUIDE',
+  dialogTitle: 'Ability User Registration',
+  services: [
+    { ...registrationGuide.services[0], title: 'Ability Analyst', subtitle: 'Create and grade an ability', description: 'The Ability Analyst is coming soon.', action: 'Coming soon' },
+    { ...registrationGuide.services[1], title: 'Ranger ID', subtitle: 'ID card creator', description: 'Add a photo and personal details, then choose colors and a layout for your Ranger ID.', action: 'Create an ID' },
+  ],
+});
 ---
-<section class="registration-section page-width" aria-label="이능력자 등록 안내">
+<section class="registration-section page-width" aria-label={t('이능력자 등록 안내', 'Ability user registration')}>
   <!-- A regular link remains usable without JavaScript; enhanced to a modal below. -->
-  <a class="registration-banner" href="/ranger-id/" data-registration-open aria-haspopup="dialog" aria-controls="registration-dialog">
+  <a class="registration-banner" href={link("/ranger-id/")} data-registration-open aria-haspopup="dialog" aria-controls="registration-dialog">
     <span class="registration-symbol" aria-hidden="true">
       <svg viewBox="0 0 80 88" fill="none"><path d="M14 7h37l15 15v59H14z" stroke="currentColor" stroke-width="3"/><path d="M51 7v16h15M27 54h27M27 64h18" stroke="currentColor" stroke-width="3"/><circle cx="33" cy="36" r="6" fill="currentColor"/><path d="m46 38 5 5 11-12" stroke="currentColor" stroke-width="3"/></svg>
     </span>
@@ -17,16 +31,16 @@ import '../styles/registration-guide.css';
   <div class="registration-dialog-shell">
     <header class="registration-dialog-header">
       <div><span class="registration-label">{guide.dialogLabel}</span><h2 id="registration-title">{guide.dialogTitle}</h2></div>
-      <button class="registration-close" type="button" data-registration-close aria-label="등록 안내 닫기" autofocus><span aria-hidden="true">×</span></button>
+      <button class="registration-close" type="button" data-registration-close aria-label={t('등록 안내 닫기', 'Close registration guide')} autofocus><span aria-hidden="true">×</span></button>
     </header>
     <div class="registration-options">
       {guide.services.map((service, index) => {
         const ServiceTag = service.href ? 'a' : 'article';
-        return <ServiceTag class="registration-option" href={service.href || undefined} target={service.external ? '_blank' : undefined} rel={service.external ? 'noopener noreferrer' : undefined} aria-disabled={!service.href ? 'true' : undefined}>
+        return <ServiceTag class="registration-option" href={service.href ? link(service.href) : undefined} target={service.external ? '_blank' : undefined} rel={service.external ? 'noopener noreferrer' : undefined} aria-disabled={!service.href ? 'true' : undefined}>
         <span class="registration-option-top"><span aria-hidden="true">0{index + 1}</span><span>{service.subtitle}</span></span>
         <h3>{service.title}</h3>
         <p>{service.description}</p>
-        <span class="registration-option-action">{service.action}{service.href && <span aria-hidden="true">{service.external ? '↗' : '→'}</span>}{service.external && <span class="registration-sr-only"> (새 탭에서 열기)</span>}</span>
+        <span class="registration-option-action">{service.action}{service.href && <span aria-hidden="true">{service.external ? '↗' : '→'}</span>}{service.external && <span class="registration-sr-only"> {t('(새 탭에서 열기)', '(opens in a new tab)')}</span>}</span>
       </ServiceTag>;
       })}
     </div>

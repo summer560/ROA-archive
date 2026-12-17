@@ -1,5 +1,6 @@
 // One renderer drives BOTH the preview and downloaded PNG: no screenshot library.
 export type CardState = {
+  english?: boolean;
   name: string; ability: string; country: string; grade: string; service: string;
   affiliation: string; orientation: string; layout: string; background: string;
   foreground: string; accent: string; monochrome: boolean;
@@ -9,7 +10,8 @@ export type Rect = { x: number; y: number; w: number; h: number };
 const FONT = 'Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 
 // The national branch is always the primary affiliation; the optional unit is subordinate.
-export function branchName(country: string) {
+export function branchName(country: string, english = false) {
+  if (english) return `ROA ${country.trim() || '[Country]'} Branch`;
   return `ROA ${country.trim() || '국가명'} 지부`;
 }
 
@@ -100,7 +102,7 @@ export function renderCard(canvas: HTMLCanvasElement, state: CardState, photo: H
   ctx.font = `500 18px ${FONT}`; ctx.textAlign = 'right';
   ctx.fillText('RANGER ID', g.width - 52, g.portrait ? 39 : 62); ctx.textAlign = 'left';
   const branchY = g.portrait ? 161 : 144;
-  fittedText(ctx, branchName(state.country), 52, branchY, g.width - 104, 27, 700);
+  fittedText(ctx, branchName(state.country, state.english), 52, branchY, g.width - 104, 27, 700);
   if (state.affiliation) {
     fittedText(ctx, state.affiliation, 52, branchY + 38, g.width - 104, 22, 500);
   }
@@ -140,6 +142,8 @@ export function renderCard(canvas: HTMLCanvasElement, state: CardState, photo: H
   ctx.beginPath(); ctx.moveTo(x, top + rowGap - 24); ctx.lineTo(x + w, top + rowGap - 24); ctx.stroke();
   ctx.globalAlpha = 1;
   ctx.restore();
-  canvas.setAttribute('aria-label', `${state.name || '이름 미입력'}의 등록증. 기본 소속 ${branchName(state.country)}${state.affiliation ? ', 상세 소속 ' + state.affiliation : ''}. 이능력 ${state.ability || '미입력'}, 국가 ${state.country || '미입력'}, Grade ${state.grade}, ${state.service}`);
+  canvas.setAttribute('aria-label', state.english
+    ? `Ranger ID for ${state.name || 'unnamed Ranger'}. ${branchName(state.country, true)}${state.affiliation ? ', ' + state.affiliation : ''}. Ability: ${state.ability || 'unspecified'}. Grade ${state.grade}, ${state.service}.`
+    : `${state.name || '이름 미입력'}의 등록증. 기본 소속 ${branchName(state.country, state.english)}${state.affiliation ? ', 상세 소속 ' + state.affiliation : ''}. 이능력 ${state.ability || '미입력'}, 국가 ${state.country || '미입력'}, Grade ${state.grade}, ${state.service}`);
   return g;
 }

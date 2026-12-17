@@ -1,11 +1,21 @@
 ---
-import { organizationCards as cards } from '../data/organizations';
+import { locale } from '../data/locale';
+import { organizationCards } from '../data/organizations';
 const { local = false } = Astro.props;
+const { t, link } = locale(Astro.url);
+const cards = t(organizationCards, organizationCards.map(card => ({
+  ...card,
+  ...({
+    roa: { quote: 'We fought for our rights and won.', note: 'Ability users are essential to humanity’s defense.' },
+    bureau: { name: 'BUREAU', quote: 'Risk must be controlled.', note: 'Ability users pose a risk that must be managed.' },
+    origin: { caption: 'FORCED SERVICE IS DISCRIMINATION', quote: 'Forced service is discrimination.', note: 'Ability users are the superior beings in this world.' },
+  }[card.id]),
+})));
 ---
 <div class="org-posters">
-  {cards.map(c => <a href={`${local ? '' : '/organizations/'}#${c.id}`} class:list={['org-poster', `poster-${c.id}`]} data-reveal>
+  {cards.map(c => <a href={`${local ? '' : link('/organizations/')}#${c.id}`} class:list={['org-poster', `poster-${c.id}`]} data-reveal>
     <div class="poster-top"><span>{c.caption}</span><span>{c.n}</span></div>
     <div class="poster-name">{c.name}</div><blockquote>{c.quote}</blockquote>
-    <div class="poster-foot"><p>{c.note}</p><span class="poster-arrow" aria-label="자세히 보기">↗</span></div>
+    <div class="poster-foot"><p>{c.note}</p><span class="poster-arrow" aria-label={t('자세히 보기', 'Learn more')}>↗</span></div>
   </a>)}
 </div>

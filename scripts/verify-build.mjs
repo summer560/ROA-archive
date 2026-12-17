@@ -6,9 +6,19 @@ async function walk(dir){const files=[];for(const item of await readdir(dir,{wit
 const files=await walk(root);
 const documents=new Map();
 for(const path of files.filter(f=>f.endsWith('.html'))){documents.set(path,await readFile(path,'utf8'));}
-for(const route of ['','world','ability','alien','ranger','organizations','archive','characters','ranger-id']) assert(documents.has(join(root,route,'index.html')),`Missing page: ${route}`);
+for(const route of ['','world','ability','alien','ranger','organizations','archive','characters','ranger-id']) {
+  const ko = documents.get(join(root,route,'index.html'));
+  const en = documents.get(join(root,'en',route,'index.html'));
+  assert(ko && en, `Missing language version: ${route}`);
+  const path = route ? '/' + route + '/' : '/';
+  assert(ko.includes(`href="/en${path}" lang="en"`) && en.includes(`href="${path}" lang="ko"`), `Invalid language links: ${route}`);
+  const anchors = html => [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(anchors(en), anchors(ko), `Mismatched sections: ${route}`);
+  assert.doesNotMatch(en.replace('aria-label="한국어"', ''), /[가-힣]/, `Untranslated text: ${route}`);
+}
 for(const [path,html] of documents){
-  assert.match(html,/<html[^>]*lang="ko"/,`Missing Korean lang: ${path}`);
+  const lang = path.startsWith(join(root, 'en') + '/') ? 'en' : 'ko';
+  assert.match(html, new RegExp(`<html[^>]*lang="${lang}"`), `Incorrect language: ${path}`);
   assert.match(html,/<title>[^<]+<\/title>/,`Missing title: ${path}`);
   assert.match(html,/<meta name="description" content="[^"]+"/,`Missing description: ${path}`);
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);

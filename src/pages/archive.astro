@@ -1,9 +1,11 @@
 ---
+import { locale } from '../data/locale';
 import Base from '../layouts/Base.astro';
 import Gallery from '../components/Gallery.astro';
 import RangerIdLink from '../components/RangerIdLink.astro';
+const { t } = locale(Astro.url);
 ---
-<Base title="ARCHIVE — GALLERY" description="ROA 공식 이미지 갤러리입니다." category="archive">
+<Base title="ARCHIVE — GALLERY" description={t('ROA 공식 이미지 갤러리입니다.', 'The official ROA illustration gallery.')} category="archive">
   <section class="archive-intro page-width">
     <div class="category-meta"><span>06 / 07</span></div>
     <h1 class="category-title">ARCHIVE</h1>

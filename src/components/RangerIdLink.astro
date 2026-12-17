@@ -1,7 +1,9 @@
 ---
+import { locale } from '../data/locale';
 import '../styles/ranger-id-link.css';
+const { t, link } = locale(Astro.url);
 ---
-<a class="ranger-id-link" href="/ranger-id/">
-  <div class="ranger-id-link-copy"><strong>RANGER ID</strong><span>등록증 만들기 <b aria-hidden="true">↗</b></span></div>
+<a class="ranger-id-link" href={link("/ranger-id/")}>
+  <div class="ranger-id-link-copy"><strong>RANGER ID</strong><span>{t('등록증 만들기', 'Create an ID')} <b aria-hidden="true">↗</b></span></div>
   <div class="ranger-id-link-art" aria-hidden="true"><span class="id-mini-photo"></span><span class="id-mini-name">YOUR NAME<i></i><i></i></span></div>
 </a>

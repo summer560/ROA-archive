@@ -2,6 +2,8 @@ import { branchName, readableInk, geometry, photoPlacement, renderCard, type Car
 
 const root = document.querySelector<HTMLElement>('[data-id-builder]');
 if (root) {
+  const english = document.documentElement.lang === 'en';
+  const t = (ko: string, en: string) => english ? en : ko;
   const form = root.querySelector<HTMLFormElement>('#id-form')!;
   const canvas = root.querySelector<HTMLCanvasElement>('#id-canvas')!;
   const input = (id: string) => root.querySelector<HTMLInputElement>(`#id-${id}`)!;
@@ -24,7 +26,7 @@ if (root) {
   function state(): CardState {
     const affiliation = select('affiliation');
     return {
-      name: clean(input('name').value, 24), ability: clean(input('ability').value, 40),
+      english, name: clean(input('name').value, 24), ability: clean(input('ability').value, 40),
       country: clean(input('country').value, 36), grade: select('grade').value,
       service: select('service').selectedOptions[0].dataset.cardLabel!,
       affiliation: affiliation.selectedOptions[0].dataset.cardLabel || '',
@@ -46,14 +48,14 @@ if (root) {
     input('foreground').disabled = auto;
     if (auto) input('foreground').value = readableInk(input('background').value);
     const current = state();
-    root!.querySelector<HTMLOutputElement>('#id-branch')!.textContent = branchName(current.country);
+    root!.querySelector<HTMLOutputElement>('#id-branch')!.textContent = branchName(current.country, english);
     const portrait = current.orientation === 'portrait';
     root!.querySelector<HTMLElement>('#id-layout-choice')!.hidden = portrait;
     root!.querySelector<HTMLElement>('#id-portrait-note')!.hidden = !portrait;
     stage.classList.toggle('is-portrait', portrait);
     stage.classList.toggle('has-photo', Boolean(photo));
     photoControls.disabled = !photo;
-    root!.querySelector<HTMLElement>('#id-photo-tip')!.textContent = photo ? '사진을 드래그하거나 아래 조절 막대로 위치를 맞춰보세요.' : '사진은 선택 사항입니다.';
+    root!.querySelector<HTMLElement>('#id-photo-tip')!.textContent = photo ? t('사진을 드래그하거나 아래 조절 막대로 위치를 맞춰보세요.', 'Drag the photo or use the sliders to adjust its position.') : t('사진은 선택 사항입니다.', 'A photo is optional.');
     root!.querySelectorAll<HTMLButtonElement>('[data-background]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.background!.toLowerCase() === current.background.toLowerCase()));
     });
@@ -85,11 +87,11 @@ if (root) {
       const version = ++uploadVersion;
       photoStatus.textContent = '';
       if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 15 * 1024 * 1024) {
-        photoStatus.textContent = '15MB 이하의 JPG, PNG, WebP 이미지를 선택해주세요.';
+        photoStatus.textContent = t('15MB 이하의 JPG, PNG, WebP 이미지를 선택해주세요.', 'Choose a JPG, PNG or WebP image no larger than 15 MB.');
         input('photo').value = ''; save.disabled = busy; return;
       }
       save.disabled = true;
-      photoStatus.textContent = '사진을 불러오는 중입니다.';
+      photoStatus.textContent = t('사진을 불러오는 중입니다.', 'Loading photo…');
       const url = URL.createObjectURL(file);
       try {
         const image = new Image(); image.src = url; await image.decode();
@@ -106,9 +108,9 @@ if (root) {
         if (!ctx) throw new Error('canvas');
         ctx.drawImage(image, 0, 0, reduced.width, reduced.height);
         photo = reduced; centerPhoto();
-        photoStatus.textContent = '사진을 적용했습니다.'; schedule();
+        photoStatus.textContent = t('사진을 적용했습니다.', 'Photo added.'); schedule();
       } catch {
-        if (version === uploadVersion) photoStatus.textContent = '사진을 읽지 못했습니다. 4천만 화소 이하의 다른 JPG, PNG, WebP 파일을 선택해주세요.';
+        if (version === uploadVersion) photoStatus.textContent = t('사진을 읽지 못했습니다. 4천만 화소 이하의 다른 JPG, PNG, WebP 파일을 선택해주세요.', 'Unable to read this image. Choose another JPG, PNG or WebP file up to 40 megapixels.');
       } finally {
         URL.revokeObjectURL(url);
         if (version === uploadVersion) { save.disabled = busy; input('photo').value = ''; }
@@ -116,13 +118,13 @@ if (root) {
     });
     root.querySelector('#id-photo-remove')!.addEventListener('click', () => {
       uploadVersion++; photo = null; centerPhoto(); input('photo').value = '';
-      photoStatus.textContent = '사진을 삭제했습니다.'; save.disabled = busy; schedule();
+      photoStatus.textContent = t('사진을 삭제했습니다.', 'Photo removed.'); save.disabled = busy; schedule();
     });
     root.querySelector('#id-photo-reset')!.addEventListener('click', () => { centerPhoto(); schedule(); });
     reset.addEventListener('click', () => {
       uploadVersion++; photo = null; form.reset();
       ['name', 'ability', 'country'].forEach(id => input(id).setCustomValidity(''));
-      status.textContent = '초기화했습니다.'; photoStatus.textContent = ''; save.disabled = busy; draw();
+      status.textContent = t('초기화했습니다.', 'ID reset.'); photoStatus.textContent = ''; save.disabled = busy; draw();
     });
 
     canvas.addEventListener('pointerdown', event => {
@@ -150,11 +152,11 @@ if (root) {
       event.preventDefault();
       if (busy || save.disabled) return;
       for (const id of ['name', 'ability', 'country']) {
-        input(id).setCustomValidity(input(id).value.trim() ? '' : '내용을 입력해주세요.');
+        input(id).setCustomValidity(input(id).value.trim() ? '' : t('내용을 입력해주세요.', 'Please fill in this field.'));
       }
       if (!form.reportValidity()) return;
       busy = true; save.disabled = true;
-      status.textContent = '이미지를 준비하고 있습니다.';
+      status.textContent = t('이미지를 준비하고 있습니다.', 'Preparing image…');
       try {
         await document.fonts.ready;
         if (frame) { cancelAnimationFrame(frame); frame = 0; }
@@ -166,13 +168,13 @@ if (root) {
         document.body.append(link); link.click(); link.remove();
         // Allow browsers time to consume the download, then release its memory.
         window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-        status.textContent = 'PNG 파일을 준비했습니다. 브라우저 다운로드를 확인해주세요.';
+        status.textContent = t('PNG 파일을 준비했습니다. 브라우저 다운로드를 확인해주세요.', 'PNG ready. Check your browser downloads.');
       } catch {
-        status.textContent = '이미지를 저장하지 못했습니다. 다시 시도해주세요.';
+        status.textContent = t('이미지를 저장하지 못했습니다. 다시 시도해주세요.', 'Unable to save the image. Please try again.');
       } finally { busy = false; save.disabled = false; }
     });
     document.fonts.ready.then(schedule);
   } else {
-    status.textContent = '이 브라우저에서는 등록증을 만들 수 없습니다. 다른 브라우저에서 열어주세요.';
+    status.textContent = t('이 브라우저에서는 등록증을 만들 수 없습니다. 다른 브라우저에서 열어주세요.', 'This browser cannot create a Ranger ID. Try another browser.');
   }
 }

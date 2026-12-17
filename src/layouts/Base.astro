@@ -1,15 +1,22 @@
 ---
+import { locale } from '../data/locale';
 import { site, navigation } from '../data/site';
 import '../styles/global.css';
+import '../styles/language.css';
 import '@fontsource/anton/latin-400.css';
 import Logo from '../components/Logo.astro';
 interface Props { title?: string; description?: string; category?: string; }
-const { title, description = site.description, category = '' } = Astro.props;
+const { en, t, link } = locale(Astro.url);
+const { title, description = t(site.description, 'The official ROA world archive. Explore a world of ability users, alien life and dimensional portals.'), category = '' } = Astro.props;
 const pageTitle = title ? `${title} | ROA` : site.title;
+const path = en ? Astro.url.pathname.slice(3) : Astro.url.pathname;
+const isError = path.startsWith('/404');
+const koPath = isError ? '/' : path;
+const enPath = '/en' + koPath;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 <!doctype html>
-<html lang="ko">
+<html lang={t('ko', 'en')}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -19,21 +26,29 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale" content={t('ko_KR', 'en_US')} />
     {canonical && <><link rel="canonical" href={canonical} /><meta property="og:url" content={canonical} /></>}
+    {Astro.site && !isError && <>
+      <link rel="alternate" hreflang="ko" href={new URL(koPath, Astro.site).href} />
+      <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site).href} />
+    </>}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body class:list={[`page-${category || 'home'}`]}>
     <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
-    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <a class="skip-link" href="#main">{t('본문으로 건너뛰기', 'Skip to content')}</a>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="ROA 홈"><Logo /></a>
-      <nav class="desktop-nav" aria-label="주 메뉴">
-        {navigation.map(item => <a href={`/${item.slug}/`} aria-current={category === item.slug ? 'page' : undefined}>{item.en}</a>)}
+      <a class="brand" href={link("/")} aria-label={t('ROA 홈', 'ROA home')}><Logo /></a>
+      <nav class="desktop-nav" aria-label={t('주 메뉴', 'Main navigation')}>
+        {navigation.map(item => <a href={link(`/${item.slug}/`)} aria-current={category === item.slug ? 'page' : undefined}>{item.en}</a>)}
+      </nav>
+      <nav class="language-switch" aria-label={t('언어 선택', 'Language')}>
+        <a href={koPath} lang="ko" hreflang="ko" aria-label="한국어" aria-current={!en ? 'true' : undefined}>KO</a>
+        <a href={enPath} lang="en" hreflang="en" aria-label="English" aria-current={en ? 'true' : undefined}>EN</a>
       </nav>
       <details class="mobile-menu">
-        <summary aria-label="전체 메뉴">MENU <span class="menu-icon" aria-hidden="true"></span></summary>
-        <nav aria-label="모바일 주 메뉴">{navigation.map(item => <a href={`/${item.slug}/`} aria-current={category === item.slug ? 'page' : undefined}><small>{item.number}</small><span>{item.en}<em>{item.ko}</em></span><b aria-hidden="true">↗</b></a>)}</nav>
+        <summary aria-label={t('전체 메뉴', 'Menu')}>MENU <span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav aria-label={t('모바일 주 메뉴', 'Mobile navigation')}>{navigation.map(item => <a href={link(`/${item.slug}/`)} aria-current={category === item.slug ? 'page' : undefined}><small>{item.number}</small><span>{item.en}{!en && <em>{item.ko}</em>}</span><b aria-hidden="true">↗</b></a>)}</nav>
       </details>
     </header>
     <main id="main"><slot /></main>
@@ -42,6 +57,25 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     </footer>
     <script>
       import '../scripts/page-interactions';
+      // Carry the current section across even when a branch tab used replaceState.
+      document.querySelectorAll<HTMLAnchorElement>('.language-switch a').forEach(anchor => {
+        anchor.addEventListener('click', event => {
+          if (anchor.hasAttribute('aria-current')) {
+            event.preventDefault();
+            return;
+          }
+          const target = new URL(anchor.href);
+          target.search = location.search;
+          const current = document.querySelector<HTMLAnchorElement>('.section-nav [aria-current="location"]');
+          target.hash = location.hash || current?.hash || '';
+          const grade = document.querySelector<HTMLElement>('[data-grade][aria-selected="true"]')?.dataset.grade;
+          if (grade && grade !== '1') {
+            target.searchParams.set('grade', grade);
+            if (!target.hash) target.hash = 'grade';
+          } else if (grade) target.searchParams.delete('grade');
+          anchor.href = target.href;
+        });
+      });
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       // Content stays visible if JavaScript fails or is disabled.
       if (!reduced.matches && 'IntersectionObserver' in window) {

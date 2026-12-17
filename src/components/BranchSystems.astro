@@ -1,9 +1,13 @@
 ---
-import pages from '../data/pages.json';
+import { locale } from '../data/locale';
+import ko from '../data/pages.json';
+import english from '../data/en/pages.json';
+const { t } = locale(Astro.url);
+const pages = t(ko, english);
 const branches = pages.organizations.sections.filter(section => ['sdc', 'special-formation'].includes(section.id));
 ---
-<section class="branch-systems" aria-label="ROA 지부 조직과 대응 체계">
-  <div class="branch-tabs" role="tablist" aria-label="ROA 지부 선택" hidden>
+<section class="branch-systems" aria-label={t('ROA 지부 조직과 대응 체계', 'ROA branch operations')}>
+  <div class="branch-tabs" role="tablist" aria-label={t('ROA 지부 선택', 'Select an ROA branch')} hidden>
     {branches.map((branch, index) => <button type="button" role="tab" id={`branch-tab-${branch.id}`} aria-controls={branch.id} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} data-branch-tab={branch.id}>
       {'departments' in branch
         ? <strong class="branch-tab-name">{branch.title}</strong>

@@ -1,24 +1,33 @@
 ---
-import { gallery } from '../data/gallery';
+import { locale } from '../data/locale';
+import { gallery as items } from '../data/gallery';
+const { en, t } = locale(Astro.url);
+const descriptions: Record<string, string> = {
+  'roa-main-2026-12-santa-dane': 'Dane in a Santa suit carrying a red sack of presents by a Christmas tree',
+  'roa-main-2026-11-pepero': 'Two figures with black and white hair holding Pepero against a colorful backdrop',
+  'roa-main-2026-09-hanbok': 'A figure in a blue hanbok offering songpyeon against a red patterned background',
+  'roa-main-2026-09': 'A dark-haired figure and a blond figure together',
+};
+const gallery = items.map(item => ({ ...item, alt: t(item.alt, descriptions[item.id] ?? item.title) }));
 ---
-<section class="gallery-section page-width" aria-label="일러스트 목록">
+<section class="gallery-section page-width" aria-label={t('일러스트 목록', 'Illustrations')}>
   <div class="gallery-grid">
     {gallery.map((item, index) => <article class="gallery-card" data-reveal>
-      <a class="gallery-visual" href={item.original} target="_blank" rel="noopener" aria-label={`${item.title} 확대 보기`} data-gallery-open data-image={item.original} data-title={item.title} data-alt={item.alt} data-filename={item.filename} data-width={item.width} data-height={item.height}>
+      <a class="gallery-visual" href={item.original} target="_blank" rel="noopener" aria-label={en ? `Enlarge ${item.title}` : `${item.title} 확대 보기`} data-gallery-open data-image={item.original} data-title={item.title} data-alt={item.alt} data-filename={item.filename} data-width={item.width} data-height={item.height}>
         <img src={item.preview} alt={item.alt} width={item.width} height={item.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
         <span class="gallery-view" aria-hidden="true">VIEW <b>＋</b></span>
       </a>
-      <a class="gallery-download gallery-card-download" href={item.original} download={item.filename} aria-label={`${item.title} 원본 다운로드`}>DOWNLOAD <span aria-hidden="true">↓</span></a>
+      <a class="gallery-download gallery-card-download" href={item.original} download={item.filename} aria-label={en ? `Download ${item.title}` : `${item.title} 원본 다운로드`}>DOWNLOAD <span aria-hidden="true">↓</span></a>
     </article>)}
   </div>
 </section>
 {gallery.length > 0 && <dialog class="gallery-dialog" aria-labelledby="gallery-dialog-title">
   <div class="gallery-dialog-shell">
-    <header class="gallery-dialog-header"><h2 id="gallery-dialog-title">GALLERY</h2><button type="button" class="gallery-close" data-gallery-close aria-label="확대 이미지 닫기">닫기 <span aria-hidden="true">×</span></button></header>
+    <header class="gallery-dialog-header"><h2 id="gallery-dialog-title">GALLERY</h2><button type="button" class="gallery-close" data-gallery-close aria-label={t('확대 이미지 닫기', 'Close enlarged image')}>{t('닫기', 'Close')} <span aria-hidden="true">×</span></button></header>
     <div class="gallery-stage"><img src={gallery[0].preview} alt={gallery[0].alt} width={gallery[0].width} height={gallery[0].height} data-gallery-full /></div>
     <footer class="gallery-dialog-footer">
-      <div class="gallery-paging" hidden={gallery.length < 2}><button type="button" data-gallery-previous aria-label="이전 이미지">←</button><span data-gallery-count aria-live="polite">1 / {gallery.length}</span><button type="button" data-gallery-next aria-label="다음 이미지">→</button></div>
-      <a class="gallery-download" href={gallery[0].original} download={gallery[0].filename} aria-label="원본 이미지 다운로드" data-gallery-save>DOWNLOAD <span aria-hidden="true">↓</span></a>
+      <div class="gallery-paging" hidden={gallery.length < 2}><button type="button" data-gallery-previous aria-label={t('이전 이미지', 'Previous image')}>←</button><span data-gallery-count aria-live="polite">1 / {gallery.length}</span><button type="button" data-gallery-next aria-label={t('다음 이미지', 'Next image')}>→</button></div>
+      <a class="gallery-download" href={gallery[0].original} download={gallery[0].filename} aria-label={t('원본 이미지 다운로드', 'Download original image')} data-gallery-save>DOWNLOAD <span aria-hidden="true">↓</span></a>
     </footer>
   </div>
 </dialog>}

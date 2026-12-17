@@ -5,32 +5,36 @@ import Timeline from '../components/Timeline.astro';
 import Organizations from '../components/Organizations.astro';
 import RegistrationGuide from '../components/RegistrationGuide.astro';
 import { site, navigation } from '../data/site';
-import pages from '../data/pages.json';
+import { locale } from '../data/locale';
 import timeline from '../data/timeline.json';
+import ko from '../data/pages.json';
+import english from '../data/en/pages.json';
+const { t, link } = locale(Astro.url);
+const pages = t(ko, english);
 const firstPortalYear = timeline.find(event => event.title === '차원 포탈 등장')?.year;
 ---
 <Base>
   <section class="home-hero" style={`--hero-position:${site.hero.desktopPosition};--hero-mobile-position:${site.hero.mobilePosition}`}>
-    <picture class="hero-picture"><source media="(max-width: 700px)" srcset={site.hero.mobile} /><img src={site.hero.desktop} alt={site.hero.alt} width={site.hero.width} height={site.hero.height} fetchpriority="high" /></picture>
+    <picture class="hero-picture"><source media="(max-width: 700px)" srcset={site.hero.mobile} /><img src={site.hero.desktop} alt={t(site.hero.alt, 'Dane in a Santa suit carrying a red sack of presents by a Christmas tree')} width={site.hero.width} height={site.hero.height} fetchpriority="high" /></picture>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-content">
       <h1><Logo /></h1>
-      <p class="hero-copy">{site.copy}</p>
-      <a class="solid-button" href="/world/">WORLD <span aria-hidden="true">↗</span></a>
+      <p class="hero-copy">{t(site.copy, 'A world where the extraordinary\nis part of everyday life')}</p>
+      <a class="solid-button" href={link("/world/")}>WORLD <span aria-hidden="true">↗</span></a>
     </div>
     <div class="hero-sticker" aria-hidden="true">BEYOND<br />THE ORDINARY.<span>ROA WORLD ARCHIVE</span></div>
-    <div class="hero-bottom"><a href="#explore" aria-label="세계관 소개로 이동">스크롤 <span aria-hidden="true">↓</span></a></div>
+    <div class="hero-bottom"><a href="#explore" aria-label={t('세계관 소개로 이동', 'Explore the world')}>{t('스크롤', 'Scroll')} <span aria-hidden="true">↓</span></a></div>
   </section>
   <section id="explore" class="explore-section page-width">
     <div class="section-heading" data-reveal><div><span class="eyebrow">EXPLORE THE WORLD</span><h2 class="explore-title">{pages.world.lead}</h2></div></div>
     <div class="explore-grid">
-      {navigation.slice(0,4).map((n,i)=><a class:list={['explore-card',`explore-${n.slug}`]} href={`/${n.slug}/`} data-reveal><div class="card-top"><span>{n.en}</span><span class="card-arrow" aria-hidden="true">↗</span></div><div class="card-art" aria-hidden="true">{i===0?<span class="art-world">{firstPortalYear}<span>THE FIRST PORTAL</span></span>:i===1?<span class="art-ability">2<small>%</small></span>:i===2?<img class="art-alien-image" src="/images/alien/alien-slime.png" alt="" width="436" height="412" loading="lazy" decoding="async" />:<span class="art-ranger">01<span>02 / 03 / 04 / 05</span></span>}</div><div class="card-bottom"><h3>{n.ko}</h3></div></a>)}
+      {navigation.slice(0,4).map((n,i)=><a class:list={['explore-card',`explore-${n.slug}`]} href={link(`/${n.slug}/`)} data-reveal><div class="card-top"><span>{n.en}</span><span class="card-arrow" aria-hidden="true">↗</span></div><div class="card-art" aria-hidden="true">{i===0?<span class="art-world">{firstPortalYear}<span>THE FIRST PORTAL</span></span>:i===1?<span class="art-ability">2<small>%</small></span>:i===2?<img class="art-alien-image" src="/images/alien/alien-slime.png" alt="" width="436" height="412" loading="lazy" decoding="async" />:<span class="art-ranger">01<span>02 / 03 / 04 / 05</span></span>}</div><div class="card-bottom"><h3>{t(n.ko, ['The World', 'Ability Users', 'Alien Life', 'Rangers'][i])}</h3></div></a>)}
     </div>
   </section>
   <RegistrationGuide />
   <div class="history-home"><div class="page-width"><Timeline compact /></div></div>
-  <section class="home-organizations page-width"><div class="section-heading" data-reveal><div><h2>조직</h2></div><a class="text-link" href="/organizations/">조직 살펴보기 <span aria-hidden="true">↗</span></a></div><Organizations /></section>
-  <section class="coming-links page-width"><a href="/archive/"><strong>GALLERY</strong><span><b aria-hidden="true">↗</b></span></a><a href="/characters/"><span class="eyebrow">COMING SOON</span><strong>CHARACTERS</strong><span><b aria-hidden="true">↗</b></span></a></section>
+  <section class="home-organizations page-width"><div class="section-heading" data-reveal><div><h2>{t('조직', 'Organizations')}</h2></div><a class="text-link" href={link("/organizations/")}>{t('조직 살펴보기', 'View all')} <span aria-hidden="true">↗</span></a></div><Organizations /></section>
+  <section class="coming-links page-width"><a href={link("/archive/")}><strong>GALLERY</strong><span><b aria-hidden="true">↗</b></span></a><a href={link("/characters/")}><span class="eyebrow">COMING SOON</span><strong>CHARACTERS</strong><span><b aria-hidden="true">↗</b></span></a></section>
 </Base>
 
 <style>
