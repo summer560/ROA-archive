@@ -42,11 +42,14 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
       <nav class="desktop-nav" aria-label={t('주 메뉴', 'Main navigation')}>
         {navigation.map(item => <a href={link(`/${item.slug}/`)} aria-current={category === item.slug ? 'page' : undefined}>{item.en}</a>)}
       </nav>
-      <nav class="language-switch" aria-label={t('언어 선택', 'Language')}>
-        <a href={koPath} lang="ko" hreflang="ko" aria-label="한국어" aria-current={!en ? 'true' : undefined}>KO</a>
-        <a href={enPath} lang="en" hreflang="en" aria-label="English" aria-current={en ? 'true' : undefined}>EN</a>
-      </nav>
-      <details class="mobile-menu">
+      <details class="language-switch" name="header-menu">
+        <summary aria-label={t('언어 선택, 한국어 (KR)', 'Select language, English (EN)')}>{t('KR', 'EN')}</summary>
+        <nav aria-label={t('언어 선택', 'Language')}>
+          <a href={koPath} lang="ko" hreflang="ko" aria-current={!en ? 'true' : undefined}>한국어</a>
+          <a href={enPath} lang="en" hreflang="en" aria-current={en ? 'true' : undefined}>English</a>
+        </nav>
+      </details>
+      <details class="mobile-menu" name="header-menu">
         <summary aria-label={t('전체 메뉴', 'Menu')}>MENU <span class="menu-icon" aria-hidden="true"></span></summary>
         <nav aria-label={t('모바일 주 메뉴', 'Mobile navigation')}>{navigation.map(item => <a href={link(`/${item.slug}/`)} aria-current={category === item.slug ? 'page' : undefined}><small>{item.number}</small><span>{item.en}{!en && <em>{item.ko}</em>}</span><b aria-hidden="true">↗</b></a>)}</nav>
       </details>
@@ -57,11 +60,14 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     </footer>
     <script>
       import '../scripts/page-interactions';
+      const languageMenu = document.querySelector<HTMLDetailsElement>('.language-switch');
       // Carry the current section across even when a branch tab used replaceState.
-      document.querySelectorAll<HTMLAnchorElement>('.language-switch a').forEach(anchor => {
+      languageMenu?.querySelectorAll('a').forEach(anchor => {
         anchor.addEventListener('click', event => {
+          languageMenu.open = false;
           if (anchor.hasAttribute('aria-current')) {
             event.preventDefault();
+            languageMenu.querySelector('summary')?.focus();
             return;
           }
           const target = new URL(anchor.href);
@@ -86,13 +92,24 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
           if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('will-reveal'); observer.observe(el); }
         });
       }
-      const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+      const menus = document.querySelectorAll<HTMLDetailsElement>('.site-header details');
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+        if (e.key !== 'Escape') return;
+        for (const menu of menus) {
+          if (!menu.open) continue;
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        }
       });
-      document.addEventListener('click', e => { if (menu?.open && e.target instanceof Node && !menu.contains(e.target)) menu.open = false; });
+      function closeOutsideMenus(e: Event) {
+        for (const menu of menus) {
+          if (menu.open && e.target instanceof Node && !menu.contains(e.target)) menu.open = false;
+        }
+      }
+      document.addEventListener('click', closeOutsideMenus);
+      document.addEventListener('focusin', closeOutsideMenus);
       const media = window.matchMedia('(min-width: 1101px)');
-      media.addEventListener('change', () => { if (media.matches && menu) menu.open = false; });
+      media.addEventListener('change', () => menus.forEach(menu => { menu.open = false; }));
     </script>
   </body>
 </html>

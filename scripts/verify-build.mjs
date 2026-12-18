@@ -11,13 +11,19 @@ for(const route of ['','world','ability','alien','ranger','organizations','archi
   const en = documents.get(join(root,'en',route,'index.html'));
   assert(ko && en, `Missing language version: ${route}`);
   const path = route ? '/' + route + '/' : '/';
-  assert(ko.includes(`href="/en${path}" lang="en"`) && en.includes(`href="${path}" lang="ko"`), `Invalid language links: ${route}`);
+  const koreanOption = `<a href="${path}" lang="ko" hreflang="ko">한국어</a>`;
+  const englishOption = `<a href="/en${path}" lang="en" hreflang="en">English</a>`;
+  assert(ko.includes(englishOption) && en.includes(koreanOption), `Invalid language links: ${route}`);
   const anchors = html => [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(anchors(en), anchors(ko), `Mismatched sections: ${route}`);
-  assert.doesNotMatch(en.replace('aria-label="한국어"', ''), /[가-힣]/, `Untranslated text: ${route}`);
+  assert.doesNotMatch(en.replace(koreanOption, ''), /[가-힣]/, `Untranslated text: ${route}`);
 }
 for(const [path,html] of documents){
   const lang = path.startsWith(join(root, 'en') + '/') ? 'en' : 'ko';
+  const switcher = html.match(/<details class="language-switch"[^>]*>([\s\S]*?)<\/details>/)?.[1];
+  assert(switcher, `Missing language dropdown: ${path}`);
+  assert.equal(switcher.match(/<summary[^>]*>(.*?)<\/summary>/)?.[1], lang === 'ko' ? 'KR' : 'EN', `Wrong language trigger: ${path}`);
+  assert.match(switcher, new RegExp(`<a [^>]*lang="${lang}"[^>]*aria-current="true"`), `Wrong selected language: ${path}`);
   assert.match(html, new RegExp(`<html[^>]*lang="${lang}"`), `Incorrect language: ${path}`);
   assert.match(html,/<title>[^<]+<\/title>/,`Missing title: ${path}`);
   assert.match(html,/<meta name="description" content="[^"]+"/,`Missing description: ${path}`);
