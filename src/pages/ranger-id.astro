@@ -2,17 +2,16 @@
 import { locale } from '../data/locale';
 import Base from '../layouts/Base.astro';
 import { rangerId as defaults } from '../data/ranger-id';
+import ko from '../data/pages.json';
+import english from '../data/en/pages.json';
 import systems from '../data/systems.json';
 import '../styles/ranger-id.css';
 const { t } = locale(Astro.url);
+// The Korean branch retains its original section ID in the organization directory.
+const korea = t(ko, english).organizations.sections.find(section => section.id === 'special-formation');
+if (!korea?.departments?.length) throw new Error('Missing ROA Korea departments');
 const rangerId = t(defaults, {
   ...defaults,
-  affiliations: defaults.affiliations.map(item => ({
-    ...item,
-    label: item.value === 'special-formation' ? 'Special Formation Bureau — ROA Korea' :
-      item.value === 'sdc' ? 'SDC — ROA US' : 'None',
-    cardLabel: item.value === 'special-formation' ? 'Special Formation Bureau' : item.cardLabel,
-  })),
   services: defaults.services.map(item => ({ ...item, label: item.value === 'regular' ? 'Regular' : 'Concurrent' })),
   palettes: defaults.palettes.map((item, i) => ({ ...item, label: ['White', 'Black', 'Lavender', 'Sky', 'Sage', 'Rose'][i] })),
 });
@@ -47,7 +46,19 @@ const rangerId = t(defaults, {
             </div>
             <p class="id-help" id="id-service-note" hidden>{t('1등급은 원칙적으로 정규 복무입니다.', 'Grade 1 Rangers normally serve full time.')}</p>
             <div class="id-branch-preview"><span>{t('기본 소속', 'Home branch')}</span><output id="id-branch" for="id-country">{t('ROA 국가명 지부', 'ROA [Country] Branch')}</output></div>
-            <label class="id-field" for="id-affiliation">{t('상세 소속 (선택)', 'Unit (optional)')}<select id="id-affiliation" name="affiliation">{rangerId.affiliations.map(a => <option value={a.value} data-card-label={a.cardLabel}>{a.label}</option>)}</select></label>
+            <label class="id-field" for="id-affiliation">{t('소속 부서 (선택)', 'Unit (optional)')}
+              <select id="id-affiliation" name="affiliation">
+                <option value="" data-card-label="">{t('없음', 'None')}</option>
+                <optgroup label={t('ROA 한국 지부', 'ROA Korea')}>
+                  {korea.departments.map(({ id, title }) => (
+                    <option value={id} data-card-label={title}>{title}</option>
+                  ))}
+                </optgroup>
+                <optgroup label={t('ROA 미국 지부', 'ROA US')}>
+                  <option value="sdc" data-card-label="SDC">SDC</option>
+                </optgroup>
+              </select>
+            </label>
           </section>
           <section class="id-control-section">
             <h2>{t('프로필 사진', 'Profile Photo')}</h2>

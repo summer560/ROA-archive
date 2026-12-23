@@ -18,6 +18,22 @@ for(const route of ['','world','ability','alien','ranger','organizations','archi
   assert.deepEqual(anchors(en), anchors(ko), `Mismatched sections: ${route}`);
   assert.doesNotMatch(en.replace(koreanOption, ''), /[가-힣]/, `Untranslated text: ${route}`);
 }
+// The department picker and the exported card must use the directory's localized names.
+for (const lang of ['ko', 'en']) {
+  const base = lang === 'en' ? join(root, 'en') : root;
+  const directory = documents.get(join(base, 'organizations/index.html'));
+  const builder = documents.get(join(base, 'ranger-id/index.html'));
+  const departments = [...directory.matchAll(/id="department-([^"]+)">([^<]+)</g)];
+  assert(departments.length, `Missing department directory: ${lang}`);
+  const picker = builder.match(/<select id="id-affiliation"[^>]*>([\s\S]*?)<\/select>/)?.[1];
+  assert(picker, `Missing Ranger ID affiliation picker: ${lang}`);
+  const choices = [...picker.matchAll(/<option value="([^"]*)" data-card-label="([^"]*)">([^<]*)<\/option>/g)];
+  assert.deepEqual(choices.map(([, id, card, title]) => [id, card, title]), [
+    ['', '', lang === 'en' ? 'None' : '없음'],
+    ...departments.map(([, id, title]) => [id, title, title]),
+    ['sdc', 'SDC', 'SDC'],
+  ], `Ranger ID affiliations differ from the directory: ${lang}`);
+}
 for(const [path,html] of documents){
   const lang = path.startsWith(join(root, 'en') + '/') ? 'en' : 'ko';
   const switcher = html.match(/<details class="language-switch"[^>]*>([\s\S]*?)<\/details>/)?.[1];
